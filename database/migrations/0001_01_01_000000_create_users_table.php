@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // Roles: 1=SuperAdmin, 2=Admin, 3=Member
+            $table->integer('role')->default(3);
+            $table->foreignId('company_id')->nullable(); 
             $table->rememberToken();
             $table->timestamps();
         });
